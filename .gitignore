@@ -1,0 +1,39 @@
+# ---- Challenge rule: never commit dataset or video files ----
+data/raw/
+data/samples/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.crdownload
+*.jsonl
+*.csv
+!docs/**/*.csv
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Data stores / runtime ----
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+storeiq.duckdb
+
+# ---- Models (downloaded at runtime) ----
+*.pt
+yolo*.pt
+
+# ---- Env / secrets / OS ----
+.env
+.DS_Store
+.idea/
+.vscode/

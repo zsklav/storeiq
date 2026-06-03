@@ -1,0 +1,34 @@
+# ---- Core: the always-runs intelligence pipeline (no GPU, no heavy ML) ----
+pydantic>=2.6,<3.0           # canonical event schemas + validation
+fastapi>=0.110              # real-time intelligence APIs
+uvicorn[standard]>=0.29     # ASGI server
+duckdb>=0.10                # embedded analytical DB (OLAP over events + POS)
+pandas>=2.2                 # POS / dataframe wrangling
+numpy>=1.26                 # numerics for anomaly detectors
+python-dateutil>=2.9        # tolerant timestamp parsing (messy data)
+orjson>=3.9                 # fast JSONL parsing on the hot path
+
+# ---- Dashboard ----
+streamlit>=1.33             # live operator dashboard
+plotly>=5.20                # charts / heatmaps
+pillow>=10.0                # heatmap overlay on CCTV frame
+requests>=2.31              # dashboard -> API HTTP client
+
+# ---- Anomaly detection ----
+scikit-learn>=1.4           # IsolationForest for footfall anomalies
+
+# ---- Optional: real event streaming (falls back to in-memory bus if absent) ----
+redis>=5.0                  # Redis Streams transport
+
+# ---- Optional: AI insights (falls back to template answers if absent/no key) ----
+anthropic>=0.40             # Claude API for NL summary + Q&A
+
+# ---- Dev ----
+pytest>=8.0
+httpx>=0.27                 # FastAPI test client
+
+# ---- OPTIONAL CV stack (install separately; see docs/CV.md) ----
+# Heavy + needs compatible Python (3.11-3.13). NOT required for the pipeline to run.
+# ultralytics>=8.1          # YOLOv8 detection + ByteTrack tracking
+# opencv-python-headless>=4.9
+# torch>=2.2

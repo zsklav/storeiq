@@ -1,0 +1,28 @@
+{
+  "_comment": "Per-camera zone polygons in IMAGE pixel coordinates. Calibrate to your CCTV frame (e.g. open one frame in an image editor and read off the corner pixels). Polygons should not overlap. A person's floor point (bbox bottom-center) is tested against these.",
+  "camera_id": "CAM2",
+  "frame_size": [1280, 720],
+  "zones": [
+    {
+      "zone_id": "PURPLLE_MUM_1099_Z01",
+      "zone_name": "Left Shelf",
+      "zone_type": "SHELF",
+      "is_revenue_zone": true,
+      "polygon": [[40, 120], [360, 120], [360, 560], [40, 560]]
+    },
+    {
+      "zone_id": "PURPLLE_MUM_1099_Z02",
+      "zone_name": "Center Display",
+      "zone_type": "DISPLAY",
+      "is_revenue_zone": true,
+      "polygon": [[400, 200], [820, 200], [820, 600], [400, 600]]
+    },
+    {
+      "zone_id": "PURPLLE_MUM_1099_Z_BILLING_01",
+      "zone_name": "Billing Counter Queue",
+      "zone_type": "BILLING",
+      "is_revenue_zone": true,
+      "polygon": [[880, 260], [1240, 260], [1240, 680], [880, 680]]
+    }
+  ]
+}
